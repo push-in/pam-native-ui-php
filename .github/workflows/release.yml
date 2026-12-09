@@ -43,7 +43,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: gradle
       - uses: android-actions/setup-android@v4
       - name: Route Maven Central through Google's mirror
         # repo.maven.apache.org answers hosted runners 429 for minutes at a time.
@@ -287,7 +286,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: gradle
       - uses: android-actions/setup-android@v4
       - name: Route Maven Central through Google's mirror
         # repo.maven.apache.org answers hosted runners 429 for minutes at a time.
