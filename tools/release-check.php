@@ -373,7 +373,7 @@ $assert(
 $unownedDomains = ['pam\\.dev'];
 foreach ($unownedDomains as $pattern) {
     $grep = proc_open(
-        ['git', '-C', $root, 'grep', '-n', '-i', '-I', '-E', '(^|[^a-z0-9.-])'.$pattern.'($|[^a-z0-9-])', '--', '.', ':!CHANGELOG.md', ':!**/CHANGELOG.md'],
+        ['git', '-C', $root, 'grep', '-n', '-i', '-I', '-E', '(^|[^a-z0-9-])'.$pattern.'($|[^a-z0-9-])', '--', '.', ':!CHANGELOG.md', ':!**/CHANGELOG.md'],
         [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
         $pipes,
     );
