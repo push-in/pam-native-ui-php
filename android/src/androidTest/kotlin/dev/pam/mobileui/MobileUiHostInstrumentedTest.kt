@@ -281,7 +281,7 @@ class MobileUiHostInstrumentedTest {
                 view,
                 mapOf(
                     "source" to WireValue.Text(
-                        "# PAM\n**Fast** [docs](https://pam.dev)",
+                        "# PAM\n**Fast** [docs](https://example.com)",
                     ),
                     "foregroundColor" to WireValue.Integer(0xff171717),
                     "linkColor" to WireValue.Integer(0xff2563eb),
@@ -303,7 +303,7 @@ class MobileUiHostInstrumentedTest {
             ).single()
             link.onClick(textView)
             assertEquals(listOf(NativeViewEventKind.NATIVE), events)
-            assertEquals("https://pam.dev", payloads.single().decodeToString())
+            assertEquals("https://example.com", payloads.single().decodeToString())
             assertTrue(textView.isTextSelectable)
             factory.release(view)
         }

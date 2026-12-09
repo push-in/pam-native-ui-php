@@ -16,7 +16,7 @@ class MarkdownParserTest {
             ```php
             echo 'PAM';
             ```
-            [Docs](https://pam.dev)
+            [Docs](https://example.com)
             """.trimIndent(),
         )
 
@@ -33,7 +33,7 @@ class MarkdownParserTest {
         assertTrue(
             document.spans.any {
                 it.kind == MarkdownSpanKind.LINK
-                    && it.value == "https://pam.dev"
+                    && it.value == "https://example.com"
             },
         )
     }
@@ -41,13 +41,13 @@ class MarkdownParserTest {
     @Test
     fun refusesExecutableOrMalformedLinkSchemes() {
         val document = MarkdownParser.parse(
-            "[safe](mailto:hello@pam.dev) [unsafe](javascript:alert(1))",
+            "[safe](mailto:hello@example.com) [unsafe](javascript:alert(1))",
         )
 
         assertTrue(
             document.spans.any {
                 it.kind == MarkdownSpanKind.LINK
-                    && it.value == "mailto:hello@pam.dev"
+                    && it.value == "mailto:hello@example.com"
             },
         )
         assertFalse(document.spans.any { it.value.startsWith("javascript:") })
@@ -62,7 +62,7 @@ class MarkdownParserTest {
                     ## PAM Native
 
                     **Markdown**, `inline code`, lists and
-                    [safe links](https://pam.dev)
+                    [safe links](https://example.com)
             """,
         )
 
@@ -78,7 +78,7 @@ class MarkdownParserTest {
         val document = MarkdownParser.parse(
             "## PAM Native\n\n" +
                 "                                    **Markdown**, `inline code`, lists and\n" +
-                "                                    [safe links](https://pam.dev)\n" +
+                "                                    [safe links](https://example.com)\n" +
                 "                                    render in one text view.",
         )
 

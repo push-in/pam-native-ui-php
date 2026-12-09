@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Security: nothing names `pam.dev` any more, a domain the project does not own and anyone could
+  register. The distribution commits that `tools/distribution-package.sh` creates were authored
+  as `release@pam.dev`, so whoever verified that address on GitHub would have appeared as their
+  author; they now use the GitHub Actions bot address. The `$id` of the benchmark schemas moves
+  to `https://pamphp.com/schemas/`, and the kitchen-sink example and the tests use
+  `example.com`. `composer run release:check` fails when a tracked file outside the changelogs
+  names the domain again.
+
 ## 1.0.7
 
 - Normalize ZIP entry timestamps and Unix metadata from the source commit so

@@ -17,7 +17,7 @@ final class ProfileForm extends NativeForm
 
     #[Required]
     #[Email]
-    public string $email = 'david@pam.dev';
+    public string $email = 'david@example.com';
 
     #[MinLength(3)]
     public string $company = 'Pushin';

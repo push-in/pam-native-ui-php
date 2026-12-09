@@ -367,6 +367,32 @@ $assert(
     'Composer publication must wait for ecosystem compatibility.',
 );
 
+// No tracked file outside the changelogs names a domain the project does not own: whoever
+// registers it would serve the schemas an editor fetches, the links users follow and the
+// identity GitHub gives release commits (push-in/pam-team#396). Case-insensitive, like DNS.
+$unownedDomains = ['pam\\.dev'];
+foreach ($unownedDomains as $pattern) {
+    $grep = proc_open(
+        ['git', '-C', $root, 'grep', '-n', '-i', '-I', '-E', '(^|[^a-z0-9.-])'.$pattern.'($|[^a-z0-9-])', '--', '.', ':!CHANGELOG.md', ':!**/CHANGELOG.md'],
+        [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+        $pipes,
+    );
+    if (!is_resource($grep)) {
+        $failures[] = 'Cannot run git grep for unowned domains.';
+        continue;
+    }
+    $matches = trim((string) stream_get_contents($pipes[1]));
+    $error = trim((string) stream_get_contents($pipes[2]));
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    $status = proc_close($grep);
+    if ($status === 0) {
+        $failures[] = "Tracked files name a domain the project does not own:\n{$matches}";
+    } elseif ($status !== 1) {
+        $failures[] = "git grep for unowned domains failed ({$status}): {$error}";
+    }
+}
+
 if ($failures !== []) {
     foreach ($failures as $failure) {
         fwrite(STDERR, "release-check: {$failure}\n");

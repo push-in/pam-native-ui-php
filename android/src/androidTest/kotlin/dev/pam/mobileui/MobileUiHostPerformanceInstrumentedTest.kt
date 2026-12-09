@@ -847,7 +847,7 @@ class MobileUiHostPerformanceInstrumentedTest {
         mapOf(
             "source" to WireValue.Text(
                 "# PAM Native\n**Fast ${iteration and 1}** and _native_.\n"
-                    + "- [Documentation](https://pam.dev)\n"
+                    + "- [Documentation](https://example.com)\n"
                     + "```php\necho 'PAM';\n```",
             ),
             "foregroundColor" to WireValue.Integer(0xff171717),

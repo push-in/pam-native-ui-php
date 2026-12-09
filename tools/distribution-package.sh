@@ -46,10 +46,10 @@ create_distribution_commit() (
 
     printf 'PAM Native UI distribution %s\n' "${release_tag}" |
         GIT_AUTHOR_NAME='PAM Release Automation' \
-        GIT_AUTHOR_EMAIL='release@pam.dev' \
+        GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com' \
         GIT_AUTHOR_DATE="${source_date}" \
         GIT_COMMITTER_NAME='PAM Release Automation' \
-        GIT_COMMITTER_EMAIL='release@pam.dev' \
+        GIT_COMMITTER_EMAIL='41898282+github-actions[bot]@users.noreply.github.com' \
         GIT_COMMITTER_DATE="${source_date}" \
         git -C "${repository_root}" commit-tree "${source_tree}"
 )
